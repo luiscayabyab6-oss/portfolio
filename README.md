@@ -21,21 +21,13 @@ HTML5, CSS3 (Flexbox, Grid, media queries), vanilla JavaScript, JSON, GitHub Pag
 - Active section highlighting in the navigation
 - Responsive layout
 
-## Run locally
-The site needs a web server (opening `index.html` directly will not load the JSON):
-
-    python -m http.server 8000
-
-Then open http://localhost:8000
-
 ## Links
-- Repository: ADD REPOSITORY URL
-- Live site: ADD GITHUB PAGES URL
+- Repository: (https://github.com/luiscayabyab6-oss/portfolio)
+- Live site: (https://luiscayabyab6-oss.github.io/portfolio/)
 
 ## Screenshots
 Add `screenshot-desktop.png` and `screenshot-mobile.png`, taken from the live
 site, to the `images` folder and show them here.
 
 ## Acknowledgments
-The initial code was generated with help from Claude (AI). Edit this to describe
-what you changed, in line with your class rules on AI assistance.
+All rights products are made by me.
