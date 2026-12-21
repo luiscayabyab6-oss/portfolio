@@ -25,9 +25,5 @@ HTML5, CSS3 (Flexbox, Grid, media queries), vanilla JavaScript, JSON, GitHub Pag
 - Repository: (https://github.com/luiscayabyab6-oss/portfolio)
 - Live site: (https://luiscayabyab6-oss.github.io/portfolio/)
 
-## Screenshots
-Add `screenshot-desktop.png` and `screenshot-mobile.png`, taken from the live
-site, to the `images` folder and show them here.
-
 ## Acknowledgments
 All rights products are made by me.
