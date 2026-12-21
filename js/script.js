@@ -1,9 +1,5 @@
-// Flow: fetch portfolio.json -> parse it -> build the page from the data.
-
 const $ = (selector) => document.querySelector(selector);
 
-// Creates an element with optional text and class.
-// textContent is used so JSON text is never treated as HTML.
 function make(tag, text, className) {
   const element = document.createElement(tag);
   if (text) element.textContent = text;
@@ -31,12 +27,10 @@ function makeImage(src, alt) {
 let projects = [];
 let activeTechnology = 'All';
 
-/* ---------- Loading ---------- */
-
 async function loadPortfolio() {
   const status = $('#status');
   try {
-    const response = await fetch('data/portfolio.json', { cache: 'no-cache' }) // always check for a newer file;
+    const response = await fetch('data/portfolio.json', { cache: 'no-cache' })
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
     }
@@ -45,7 +39,7 @@ async function loadPortfolio() {
     $('#content').hidden = false;
     status.hidden = true;
     setUpActiveNav();
-    // Jump to the section in the URL now that it has content
+  
     const target = location.hash && document.getElementById(location.hash.slice(1));
     if (target) target.scrollIntoView();
   } catch (error) {
@@ -54,8 +48,6 @@ async function loadPortfolio() {
     status.classList.add('error');
   }
 }
-
-/* ---------- Rendering ---------- */
 
 function render(data) {
   const { personalInfo, socialLinks, skills, education } = data;
@@ -112,7 +104,6 @@ function renderSkills(skills) {
 }
 
 function renderFilters() {
-  // A Set removes duplicate technology names
   const technologies = ['All', ...new Set(projects.flatMap((p) => p.technologies))];
   technologies.forEach((technology) => {
     const button = make('button', technology, 'btn small');
@@ -129,7 +120,6 @@ function renderFilters() {
   });
 }
 
-// Shows only the projects matching both the search box and the chosen filter
 function renderProjects() {
   const query = $('#search').value.trim().toLowerCase();
   const matches = projects.filter((project) => {
@@ -183,8 +173,6 @@ function renderContact(email, socialLinks) {
   $('#contact-content').append(list);
 }
 
-/* ---------- Feature 1: mobile menu ---------- */
-
 const menuButton = $('#menu-toggle');
 const nav = $('#site-nav');
 
@@ -204,33 +192,26 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-/* ---------- Feature 2: light/dark mode (remembered) ---------- */
 
 const themeButton = $('#theme-toggle');
 
-// The site is dark (violet and black) by default; light mode is optional
 function setTheme(light) {
   document.documentElement.classList.toggle('light', light);
   themeButton.setAttribute('aria-pressed', light);
   themeButton.textContent = light ? 'Dark mode' : 'Light mode';
 }
 
-// Storage can be blocked in some browsers, so both accesses are protected
 let savedTheme = null;
-try { savedTheme = localStorage.getItem('theme'); } catch (e) { /* ignore */ }
+try { savedTheme = localStorage.getItem('theme'); } catch (e) { }
 setTheme(savedTheme === 'light');
 
 themeButton.addEventListener('click', () => {
   const light = !document.documentElement.classList.contains('light');
   setTheme(light);
-  try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) { /* ignore */ }
+  try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) {  }
 });
 
-/* ---------- Feature 3: project search (filter buttons are feature 4) ---------- */
-
 $('#search').addEventListener('input', renderProjects);
-
-/* ---------- Feature 5: back to top ---------- */
 
 const topButton = $('#to-top');
 window.addEventListener('scroll', () => {
@@ -238,13 +219,10 @@ window.addEventListener('scroll', () => {
 });
 topButton.addEventListener('click', () => window.scrollTo({ top: 0 }));
 
-/* ---------- Feature 6: highlight the current section in the nav ---------- */
-
 function setUpActiveNav() {
   const sections = [...document.querySelectorAll('main section')];
 
   function update() {
-    // The current section is the last one that starts above the upper third of the screen
     let current = sections[0];
     sections.forEach((section) => {
       if (section.getBoundingClientRect().top <= window.innerHeight / 3) current = section;
