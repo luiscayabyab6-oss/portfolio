@@ -44,7 +44,8 @@
       "technologies": ["HTML", "JavaScript"],
       "link": "https://github.com/luiscayabyab6-OSS"
     }
-      {"title": "Demo Project",
+      {
+      "title": "Demo Project",
       "description": "A sample entry added during my demonstration to show that the page updates from the JSON file.",
       "image": "images/project1.jpg",
       "technologies": ["HTML", "JSON"],
