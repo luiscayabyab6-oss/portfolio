@@ -1,0 +1,56 @@
+{
+  "personalInfo": {
+    "name": "Luis U. Cayabyab",
+    "title": "IT Graduate",
+    "tagline": "Information Technology graduate from Caraga State University who builds clean, data-driven websites.",
+    "profileImage": "images/profile.jpg",
+    "cta": { "label": "View my projects", "link": "#projects" },
+    "email": "luiscayabyab6@gmail.com",
+    "about": {
+      "introduction": "Hi, I'm Luis U. Cayabyab, an Information Technology graduate of Caraga State University. I enjoy turning ideas into simple, usable websites and learning how software works behind the scenes.",
+      "background": "I studied Information Technology at Caraga State University, where I learned web development, programming fundamentals and core IT concepts through coursework and class projects.",
+      "interests": "Web development, front-end design, open-source software, and trying out new tools that make building things easier.",
+      "goals": "To start my career as a web or software developer, keep growing through real projects, and contribute to open-source work."
+    }
+  },
+  "socialLinks": [
+    { "label": "GitHub", "url": "https://github.com/luiscayabyab6-OSS" },
+    { "label": "Facebook", "url": "https://www.facebook.com/" }
+  ],
+  "skills": [
+    { "category": "Web Development", "items": ["HTML5", "CSS3", "JavaScript"] },
+    { "category": "Tools and Workflow", "items": ["Git", "GitHub", "VS Code"] },
+    { "category": "Core IT Skills", "items": ["Problem Solving", "Troubleshooting", "Database Basics"] }
+  ],
+  "projects": [
+    {
+      "title": "JSON-Driven Portfolio Website",
+      "description": "This website. It loads all of its content from a JSON file with fetch() and builds the page with JavaScript, including a project search, filters and a dark and light theme.",
+      "image": "images/project1.jpg",
+      "technologies": ["HTML", "CSS", "JavaScript", "JSON"],
+      "link": "https://github.com/luiscayabyab6-OSS"
+    },
+    {
+      "title": "Responsive Landing Page",
+      "description": "A class exercise to practice page layout with Flexbox, CSS Grid and media queries so the page works on phones, tablets and desktops.",
+      "image": "images/project2.jpg",
+      "technologies": ["HTML", "CSS"],
+      "link": "https://github.com/luiscayabyab6-OSS"
+    },
+    {
+      "title": "Interactive To-Do List",
+      "description": "A practice app for learning DOM manipulation and events: add, complete and remove tasks on the page with vanilla JavaScript.",
+      "image": "images/project3.jpg",
+      "technologies": ["HTML", "JavaScript"],
+      "link": "https://github.com/luiscayabyab6-OSS"
+    }
+  ],
+  "education": [
+    {
+      "institution": "Caraga State University",
+      "program": "Information Technology",
+      "years": "Graduate",
+      "description": "Completed studies in Information Technology, with coursework in web development, programming and core IT concepts."
+    }
+  ]
+}
